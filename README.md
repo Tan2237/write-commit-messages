@@ -1,5 +1,7 @@
 # write-commit-messages
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 一个用于起草、审查和创建 Git 提交信息的 Agent Skill，采用精简的 Conventional Commits 前缀规范（9 种类型），支持中英文提交描述。
 
 ## 特性
@@ -46,4 +48,4 @@ LICENSE               # MIT License
 
 ## License
 
-MIT，见 `LICENSE`。
+采用 [MITNC-1.0](LICENSE)（`LicenseRef-MITNC-1.0`，即 MIT + NO CLAUDE License）。对所有人保留 MIT 式宽松授权，但明确排除 Anthropic, PBC 及其关联方、爬虫和相关训练/评估管线的使用权。该许可证属于 source-available，不属于 OSI 定义的开源协议。完整条款见 `LICENSE`。

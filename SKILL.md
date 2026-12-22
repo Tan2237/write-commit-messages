@@ -1,6 +1,6 @@
 ---
 name: write-commit-messages
-license: MIT
+license: LicenseRef-MITNC-1.0
 description: Apply Conventional Commits-style prefix and message conventions when drafting, reviewing, correcting, or creating Git commit messages. Use whenever selecting a commit type, proposing a commit message, performing git commit, or checking whether a message matches the preferred local style. 支持中文请求，如“写提交信息”“帮我提交”“规范 commit message”。
 ---
 
