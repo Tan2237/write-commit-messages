@@ -41,6 +41,13 @@ Use an optional lowercase scope only when recent repository history already uses
 - Split unrelated outcomes into separate commits instead of combining prefixes.
 - Avoid bare subjects such as `Update tests`, `Harden quoting`, or `修复问题` without a prefix.
 
+## Local Path Configuration (Advisory)
+
+- When reviewing or preparing a commit whose tracked changes introduce or scatter machine-specific local paths (such as SDK install directories, tool executables like `accoreconsole`, or personal checkout/temp directories), suggest — as a non-blocking recommendation — centralizing them into one place in the project instead of hardcoding or repeating them across files.
+- Recommend a single local source of truth that git ignores: for example `CMakeUserPresets.json` (with `/CMakeUserPresets.json` in `.gitignore`), `.env.local`, or a local env script. Tracked build/scripts should read CMake cache/`-D` variables, CLI options, or environment variables (kept consistent across related projects), and report a clear setup hint when unset.
+- Tracked docs (`AGENTS.md` or `README.md`) should document only which variables exist and how to configure them, never the real local values; use system temp directories or ignored build dirs for temporary artifacts. Also keep machine-specific local paths out of the commit message itself.
+- If moving local paths to unified local config is unrelated to the commit's main feature or fix, suggest splitting it into a separate `chore:` commit. Leave the final decision to the user unless the project itself mandates it.
+
 ## Description Language
 
 Choose the language of the description after the prefix in this priority order:
