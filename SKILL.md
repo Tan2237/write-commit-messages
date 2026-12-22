@@ -34,7 +34,7 @@ Use an optional lowercase scope only when recent repository history already uses
 
 ## Selection Rules
 
-- Choose the primary outcome, not every touched file.
+- Choose the primary purpose or behavior outcome, not a list of touched files.
 - Use `feat:` or `fix:` when tests and docs merely support a production change.
 - Use `fix:` for a CI failure caused by faulty test code; use `ci:` only when the workflow configuration itself changes.
 - Use `chore:` for build and dependency housekeeping (CMake option/config cleanup, routine dependency bumps); use `fix:` when a build or dependency change fixes a broken build or wrong dependency path.
@@ -52,10 +52,12 @@ Choose the language of the description after the prefix in this priority order:
 ## Description Style
 
 - Keep it concise and specific: target at most 72 characters for English or about 50 Chinese characters including the prefix.
+- State the purpose and outcome, never just which files changed: describe what behavior or goal the change serves. Avoid file-listing subjects such as `更新 README.md`, `修改了 parser.cpp`, or `feat: 更新了登录相关文件`. Carry module or subsystem names in the scope or body instead.
+- Do not leave vague verbs unqualified (`优化`, `调整`, `处理`, `改进`, `update`, `improve`, `cleanup`): specify the concrete aspect or effect (for example `perf: 减少列表加载时的重复查询`, not `perf: 优化性能`).
 - English: prefer an imperative verb, for example `fix: make CMD integration test Unicode-safe`.
 - Chinese: state the concrete outcome directly, for example `fix: 修复 Windows 下的 Unicode 测试输出`.
 - Preserve established technical capitalization such as CMD, MSYS2, UTF-8, API, and SKILL.md.
-- Never include machine-specific local paths in the subject or body (such as `D:/...`, `C:\Users\<user>\...`, `/tmp/...`, local temp/cache directories, or local checkout paths). Describe the change with repository-relative paths (for example `test/README.md`), module or class names, or CMake/config variables instead.
+- Never include machine-specific local paths in the subject or body (such as `D:/...`, `C:\Users\<user>\...`, `/tmp/...`, local temp/cache directories, or local checkout paths). When a path or module name is needed for context, use repository-relative paths, module or class names, or CMake/config variables alongside the purpose (for example `docs: 补充 README 中的离线安装步骤`, never a bare `docs: 更新 README`).
 - Join at most two tightly related results with `and`, `与`, or `+`. For a third independent result, split into separate commits or move details to the body.
 - When syncing changes from another repository, you may append the source short hash in full-width parentheses at the end (for example `fix: 同步上游圆弧拟合退化修正（37d6311）`) and mention the source branch in the body if useful.
 - Do not end the subject with a period or Chinese full stop (`.` or `。`).
@@ -79,7 +81,11 @@ test: expand encoding edge-case coverage
 refactor: extract shared test helpers
 ci: switch test discovery to pytest
 perf: optimize line-ending detection
+perf: 减少列表加载时的重复查询
+fix(parser): 修复空输入导致的解析崩溃
+refactor: 拆分订单校验与价格计算逻辑
 fix(cmd): 修复 Windows Unicode 输出
+docs: 补充离线安装步骤与常见问题
 docs: 记录原始参考仓库远端地址
 fix: 同步上游圆弧拟合退化修正（37d6311）
 ```
@@ -102,6 +108,11 @@ Update files
 修复测试
 feat: add feature.
 feat: 添加接口并重构构建并修复日志和更新文档
+fix: 修改了 parser.cpp
+docs: 更新 README.md
+feat: 更新了登录相关文件
+perf: 优化性能
+refactor: 调整代码结构
 Fix: wrong type casing
 docs: 更新 D:/work/my-project/docs 的说明
 fix: 修复 C:\Users\<user>\Desktop 测试输出对齐问题
