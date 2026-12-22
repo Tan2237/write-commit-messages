@@ -1,0 +1,49 @@
+# write-commit-messages
+
+一个用于起草、审查和创建 Git 提交信息的 Agent Skill，采用精简的 Conventional Commits 前缀规范（9 种类型），支持中英文提交描述。
+
+## 特性
+
+- **9 种前缀类型**：`feat`、`fix`、`docs`、`test`、`refactor`、`ci`、`perf`、`chore`、`init`
+- **语言优先级**：用户明确要求 → 跟随当前仓库近期提交的主要语言 → 按操作系统语言回退（中文系统回退中文，其他回退英文）
+- **整洁的主题行**：冒号后一个空格、无前缀大小写错误、末尾不加中英文句号，并附带自检正则
+- **结构与细节约束**：scope 遵循仓库习惯、`!` 与 `BREAKING CHANGE:` 说明、body 要点列表、禁止本机绝对路径
+- **尊重上游约定**：第三方或上游仓库已有强约定时，优先跟随本地风格或先确认
+- **默认干净署名**：不自动添加 `Co-authored-by` 等 AI 署名，除非用户明确要求
+
+## 安装
+
+把本仓库克隆或复制到对应工具的 skills 目录下，并保持文件夹名为 `write-commit-messages`（仓库根目录即 `SKILL.md` 所在目录）：
+
+```bash
+# 通用共享目录（Kimi Code 等支持 .agents/skills 的工具）
+git clone <repo-url> ~/.agents/skills/write-commit-messages
+
+# Codex
+git clone <repo-url> ~/.codex/skills/write-commit-messages
+
+# Claude Code
+git clone <repo-url> ~/.claude/skills/write-commit-messages
+```
+
+安装后重启对应客户端（或让会话刷新 skill 列表）即可生效。日常直接说“帮我提交”“写个提交信息”，或用 `$write-commit-messages`（Codex）显式调用。
+
+## 目录结构
+
+```text
+SKILL.md              # 规则主体与 frontmatter
+agents/openai.yaml    # Codex UI 元数据（其他客户端可忽略）
+LICENSE               # MIT License
+```
+
+## 自定义
+
+所有规则集中在 `SKILL.md`：
+
+- 想改默认语言行为：编辑 `Description Language` 一节。
+- 想保留 AI 署名或调整前缀集合：编辑 `Body, Footers, and Multi-line Commits` 或 `Prefix Rules`（同步更新文末自检正则）。
+- 与完整版 Conventional Commits 的差异：未收录 `build`、`style`、`revert`；构建配置与常规依赖整理归入 `chore:`，修复构建错误归入 `fix:`。
+
+## License
+
+MIT，见 `LICENSE`。

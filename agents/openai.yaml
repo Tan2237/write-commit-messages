@@ -1,0 +1,4 @@
+interface:
+  display_name: "Git Commit Messages"
+  short_description: "Write commits with preferred prefixes"
+  default_prompt: "Use $write-commit-messages to choose and format the commit message for my changes."
