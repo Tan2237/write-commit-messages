@@ -19,13 +19,13 @@
 
 ```bash
 # 通用共享目录（Kimi Code 等支持 .agents/skills 的工具）
-git clone <repo-url> ~/.agents/skills/write-commit-messages
+git clone https://github.com/Tan2237/write-commit-messages.git ~/.agents/skills/write-commit-messages
 
 # Codex
-git clone <repo-url> ~/.codex/skills/write-commit-messages
+git clone https://github.com/Tan2237/write-commit-messages.git ~/.codex/skills/write-commit-messages
 
 # Claude Code
-git clone <repo-url> ~/.claude/skills/write-commit-messages
+git clone https://github.com/Tan2237/write-commit-messages.git ~/.claude/skills/write-commit-messages
 ```
 
 安装后重启对应客户端（或让会话刷新 skill 列表）即可生效。日常直接说“帮我提交”“写个提交信息”，或用 `$write-commit-messages`（Codex）显式调用。
