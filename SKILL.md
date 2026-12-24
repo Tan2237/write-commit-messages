@@ -43,10 +43,11 @@ Use an optional lowercase scope only when recent repository history already uses
 
 ## Local Path Configuration (Advisory)
 
-- When reviewing or preparing a commit whose tracked changes introduce or scatter machine-specific local paths (such as SDK or tool installation directories, third-party repository checkouts, or personal temp directories), suggest — as a non-blocking recommendation — centralizing them into one place in the project instead of hardcoding or repeating them across files.
-- Recommend one project-appropriate local configuration mechanism that git ignores as the single source of truth, chosen to fit the project's own stack: for example a local config/env file (such as `.env.local` or an ignored local settings override), the tool's user-local settings file, or environment variables. Let code and scripts read paths through the project's normal configuration channel (config file, CLI options, or environment variables) and report a clear setup hint when a required value is unset.
-- Tracked docs (`AGENTS.md` or `README.md`) should document only which config keys or environment variables exist and how to set them, never the real local values. Prefer key or variable names kept consistent across related projects, and system temp directories or ignored build/output directories for temporary artifacts. Also keep machine-specific local paths out of the commit message itself.
-- If moving local paths to unified local config is unrelated to the commit's main feature or fix, suggest splitting it into a separate `chore:` commit. Leave the final decision to the user unless the project itself mandates it.
+These are non-blocking style recommendations. Follow the project's existing conventions and the user's choices; do not rewrite project files or repository layout just to apply them.
+
+- When this skill is used, if the relevant changes or commit message contain machine-specific local paths, local-only config files, nested reference checkouts, or unexpected gitlinks, remind the user once and let them decide whether to adjust or proceed. Do not block the commit or require cleanup.
+- If the user asks for configuration advice, recommend one git-ignored data config file inside the workspace (for example `local-paths.json`) or the project's existing local config mechanism for SDK, tool, and reference-checkout paths. Environment variables are acceptable when the user prefers them.
+- If the user asks for reference-repository guidance, recommend using an existing checkout outside the workspace for read-only source. In `AGENTS.md` or `README.md`, document its remote URL, branch, baseline full commit hash (plus a tag or version if available), config key names, and placeholder values. Respect submodules, vendored dependencies, fixtures, and other explicit project layouts.
 
 ## Description Language
 
@@ -64,7 +65,7 @@ Choose the language of the description after the prefix in this priority order:
 - English: prefer an imperative verb, for example `fix: make CMD integration test Unicode-safe`.
 - Chinese: state the concrete outcome directly, for example `fix: 修复 Windows 下的 Unicode 测试输出`.
 - Preserve established technical capitalization such as CMD, MSYS2, UTF-8, API, and SKILL.md.
-- Never include machine-specific local paths in the subject or body (such as `D:/...`, `C:\Users\<user>\...`, `/tmp/...`, local temp/cache directories, or local checkout paths). When a path or module name is needed for context, use repository-relative paths, module or class names, or CMake/config variables alongside the purpose (for example `docs: 补充 README 中的离线安装步骤`, never a bare `docs: 更新 README`).
+- When a path or module name adds useful context, prefer repository-relative paths, module or class names, or CMake/config variables alongside the purpose (for example `docs: 补充 README 中的离线安装步骤`, rather than a bare `docs: 更新 README`).
 - Join at most two tightly related results with `and`, `与`, or `+`. For a third independent result, split into separate commits or move details to the body.
 - When syncing changes from another repository, you may append the source short hash in full-width parentheses at the end (for example `fix: 同步上游圆弧拟合退化修正（37d6311）`) and mention the source branch in the body if useful.
 - Do not end the subject with a period or Chinese full stop (`.` or `。`).
@@ -128,7 +129,7 @@ fix: 修复 C:\Users\<user>\Desktop 测试输出对齐问题
 Before committing, verify the final prefixed subject against this pattern (and the length and punctuation rules):
 
 ```text
-^(feat|fix|docs|test|refactor|ci|perf|chore|init)(\([a-z0-9_-]+\))?(!)?: \S([^\n]*[^.\s。])?$
+^(feat|fix|docs|test|refactor|ci|perf|chore|init)(\([a-z0-9_-]+\))?(!)?: (?:[^.\s。]|\S[^\n]*[^.\s。])$
 ```
 
 If the user supplies a nonconforming message without explicitly requiring it verbatim, normalize the prefix format and briefly report the chosen message.
